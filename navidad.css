@@ -75,12 +75,3 @@
 .menu-holiday .toolbar nav { background:#214c43; border-radius:12px; padding:8px; }
 .menu-holiday .toolbar nav a { color:#fff7e5; background:transparent; border-color:#fff7e57a; }
 .menu-holiday .toolbar nav a:hover, .menu-holiday .toolbar nav a:focus-visible { background:#fff7e5; color:#214c43; }
-
-.menu-holiday .order-add {
-  background:#214c43;
-  color:#fff7e5;
-  box-shadow:0 5px 18px #214c4340;
-}
-.menu-holiday .order-add:hover {
-  background:#173b33;
-}
