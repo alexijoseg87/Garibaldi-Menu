@@ -65,7 +65,7 @@ h2{color:#7c303d}h2::after{background:linear-gradient(to right,#7c303d,#cbab6d,t
 .product-picture{display:block;width:100%}
 </style><link rel="stylesheet" href="/navidad.css"></head><body class="menu-holiday"><header class="holiday-banner" aria-labelledby="holiday-title">
 <div class="garland" aria-hidden="true"><i style="--x:6%;--y:20px;--bulb:#fff0b1;--delay:-0.00s"></i><i style="--x:24%;--y:25px;--bulb:#ff8ea8;--delay:-1.13s"></i><i style="--x:42%;--y:29px;--bulb:#91ffd4;--delay:-2.26s"></i><i style="--x:60%;--y:29px;--bulb:#ffe094;--delay:-3.39s"></i><i style="--x:78%;--y:26px;--bulb:#ff8ea8;--delay:-4.52s"></i><i style="--x:94%;--y:18px;--bulb:#a0f7fa;--delay:-5.65s"></i></div><div class="garland right" aria-hidden="true"><i style="--x:6%;--y:20px;--bulb:#fff0b1;--delay:-1.13s"></i><i style="--x:24%;--y:25px;--bulb:#ff8ea8;--delay:-2.26s"></i><i style="--x:42%;--y:29px;--bulb:#91ffd4;--delay:-3.39s"></i><i style="--x:60%;--y:29px;--bulb:#ffe094;--delay:-4.52s"></i><i style="--x:78%;--y:26px;--bulb:#ff8ea8;--delay:-5.65s"></i><i style="--x:94%;--y:18px;--bulb:#a0f7fa;--delay:-6.78s"></i></div>
-<picture><source type="image/webp" media="(max-width:600px)" srcset="/images/optimized/garibaldi-logo-transparente-600.webp"><source type="image/webp" srcset="/images/optimized/garibaldi-logo-transparente-1000.webp"><img class="brand" src="/garibaldi-logo-transparente.png" width="1774" height="887" alt="Garibaldi · Pizzería, Cafetería y Bar" fetchpriority="high"></picture>
+<picture><source type="image/webp" media="(max-width:600px)" srcset="/images/optimized/garibaldi-logo-transparente-320.webp"><source type="image/webp" srcset="/images/optimized/garibaldi-logo-transparente-600.webp"><img class="brand" src="/garibaldi-logo-transparente.png" width="1774" height="887" alt="Garibaldi · Pizzería, Cafetería y Bar" fetchpriority="high"></picture>
 <h1 id="holiday-title" class="holiday-title">
           <span class="holiday-line"><span class="holiday-star" aria-hidden="true">✦</span><span>Navidad</span><span class="holiday-star" aria-hidden="true">✦</span></span>
           <span class="holiday-subline">con nosotros</span>
@@ -154,7 +154,9 @@ function displayName(p){
 }
 // Keep originals as browser/error fallbacks; download photos only near the viewport.
 const optimizedImageNames=new Set(["garibaldi-aceitunas.jpg", "garibaldi-agua-ciego.png", "garibaldi-apple-touch-icon.png", "garibaldi-atun.jpg", "garibaldi-banderillas.jpg", "garibaldi-bombon.jpg", "garibaldi-caipirisima.jpg", "garibaldi-caipirosca.jpg", "garibaldi-calzon.jpg", "garibaldi-cerv-la-fria.jpg", "garibaldi-cerveza-beer-botella.jpg", "garibaldi-cerveza-bucanero-mejorada.jpg", "garibaldi-cerveza-mayabe.jpg", "garibaldi-cerveza-windmill.jpg", "garibaldi-chicharritas.jpg", "garibaldi-chuleta.jpg", "garibaldi-colada-galleta.jpg", "garibaldi-corona-mejorada.jpg", "garibaldi-coronita-mejorada.jpg", "garibaldi-cortadito.jpg", "garibaldi-costillas.jpg", "garibaldi-cristal-botella.jpg", "garibaldi-cristal-extra-botella.jpg", "garibaldi-cristal-extra.jpg", "garibaldi-cristal-lata.jpg", "garibaldi-croquetas.jpg", "garibaldi-cubalibre.jpg", "garibaldi-daikiri.jpg", "garibaldi-destornillador.jpg", "garibaldi-ensalada-fria.jpg", "garibaldi-entremes.jpg", "garibaldi-espagueti.jpg", "garibaldi-expreso.jpg", "garibaldi-favicon.png", "garibaldi-flan.jpg", "garibaldi-frapuchino.jpg", "garibaldi-hamb-cerdo-jq.jpg", "garibaldi-hamb-cerdo.jpg", "garibaldi-hamb-doble.jpg", "garibaldi-hamb-hawaiana.jpg", "garibaldi-hamb-pollo-jq.jpg", "garibaldi-hamb-pollo.jpg", "garibaldi-hamburguesa.jpg", "garibaldi-jugo-coctel-cajita.jpg", "garibaldi-jugo-mango-estilo.jpg", "garibaldi-jugo-manzana-cajita.jpg", "garibaldi-jugo-manzana-lata.jpg", "garibaldi-jugo-pera-cajita.jpg", "garibaldi-jugo-pera-lata.jpg", "garibaldi-jugo-pina-cajita.jpg", "garibaldi-jugo-pina-lata.jpg", "garibaldi-jugo-pina.jpg", "garibaldi-laguna-azul.jpg", "garibaldi-limonada.jpg", "garibaldi-logo-transparente.png", "garibaldi-malta.jpg", "garibaldi-malteada.jpg", "garibaldi-mapa.png", "garibaldi-maxmato.jpg", "garibaldi-mocha.jpg", "garibaldi-pina-colada.jpg", "garibaldi-pizza-bacon.jpg", "garibaldi-pizza-familiar-gouda.jpg", "garibaldi-pizza-garibaldi-20261020.jpg", "garibaldi-pizza-hawaiana.jpg", "garibaldi-pizza-queso.jpg", "garibaldi-pizza-vegetales.jpg", "garibaldi-pizzagueti.jpg", "garibaldi-qr.png", "garibaldi-refresco-cola.jpg", "garibaldi-refresco-limon.jpg", "garibaldi-refresco-naranja.jpg", "garibaldi-refresco-pina.jpg", "garibaldi-sangria.jpg", "garibaldi-spirit-gin.png", "garibaldi-spirit-naranja.png", "garibaldi-tequila.jpg", "garibaldi-tigon.jpg", "garibaldi-tinto-verano.jpg", "garibaldi-tiritas.jpg"]);
-const imageObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;loadMenuImage(entry.target);imageObserver.unobserve(entry.target);}},{rootMargin:'160px'}):null;
+const connection=navigator.connection;
+const lowBandwidth=connection?.saveData||['slow-2g','2g'].includes(connection?.effectiveType);
+const imageObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;loadMenuImage(entry.target);imageObserver.unobserve(entry.target);}},{rootMargin:lowBandwidth?'0px':'160px'}):null;
 function loadMenuImage(photo){
   const picture=photo.parentElement;
   for(const source of picture.querySelectorAll('source[data-srcset]')){source.srcset=source.dataset.srcset;delete source.dataset.srcset;}
@@ -169,7 +171,7 @@ function menuPicture(imageSrc,media,p){
     const stem=localName.replace(/\.(jpg|png)$/,'');
     const small=element('source');small.type='image/webp';small.media='(max-width:600px)';small.dataset.srcset='/images/optimized/'+stem+'-480.webp';
     const large=element('source');large.type='image/webp';large.dataset.srcset='/images/optimized/'+stem+'-800.webp';
-    if(navigator.connection?.saveData)large.dataset.srcset=small.dataset.srcset;
+    if(lowBandwidth)large.dataset.srcset=small.dataset.srcset;
     picture.append(small,large);
   }
   photo.dataset.src=imageSrc.startsWith('https://')?imageSrc:'/'+localName;
@@ -237,7 +239,7 @@ function render(){
     const sec=element('section');sec.id=id;const cards=element('div','items');list.forEach(p=>cards.append(productCard(p)));sec.append(element('h2',null,names[cat]||cat),cards);content.append(sec);
   });if(!found)content.append(element('p','empty','No encontramos productos con ese nombre.'));
 }
-search.addEventListener('input',render);render();renderOrder();
+search.addEventListener('input',render);
 const syncStatus = document.createElement('p');
 syncStatus.setAttribute('role', 'status');
 syncStatus.style.cssText = 'color:#ccb8a7;font-size:13px;margin:12px 0';
@@ -249,8 +251,8 @@ function plainDescription(html) {
   return template.content.textContent.replace(/\s+/g, ' ').trim();
 }
 products.forEach(p => { p.description = plainDescription(p.description); });
-render();
-let syncing = false, lastSync;
+render();renderOrder();
+let syncing = false, lastSync, lastCatalog;
 async function updateMenu() {
   if (syncing) return;
   syncing = true;
@@ -259,14 +261,19 @@ async function updateMenu() {
     if (!response.ok) throw new Error('No se pudo actualizar');
     const data = await response.json();
     if (!Array.isArray(data.products) || data.products.some(p => typeof p.name !== 'string' || typeof p.category !== 'string' || typeof p.price !== 'number' || !Number.isFinite(p.price))) throw new Error('Datos inválidos');
-    availableModifiers = Array.isArray(data.modifier_groups) ? data.modifier_groups : [];
-    products.splice(0, products.length, ...data.products.map(p => ({...p,description:plainDescription(p.description || '')})));
-    includeRequestedBeers();
-    includeRequestedJuice();
-    for (const p of products) if (!categories.includes(p.category)) categories.push(p.category);
+    const modifiers = Array.isArray(data.modifier_groups) ? data.modifier_groups : [];
+    const catalog = JSON.stringify([data.products, modifiers]);
+    if (catalog !== lastCatalog) {
+      availableModifiers = modifiers;
+      products.splice(0, products.length, ...data.products.map(p => ({...p,description:plainDescription(p.description || '')})));
+      includeRequestedBeers();
+      includeRequestedJuice();
+      for (const p of products) if (!categories.includes(p.category)) categories.push(p.category);
+      render();renderOrder();
+      if (!products.length) content.innerHTML = '<p class="empty">No hay productos disponibles por el momento.</p>';
+      lastCatalog = catalog;
+    }
     lastSync = new Date(data.updated_at);
-    render();renderOrder();
-    if (!products.length) content.innerHTML = '<p class="empty">No hay productos disponibles por el momento.</p>';
     syncStatus.textContent = 'Precios actualizados · ' + lastSync.toLocaleTimeString('es-CU',{hour:'2-digit',minute:'2-digit'});
   } catch {
     syncStatus.textContent = lastSync ? 'No se pudo actualizar. Mostramos los últimos precios obtenidos.' : 'No se pudo actualizar. Estos precios pueden haber cambiado; confírmalos en el local.';

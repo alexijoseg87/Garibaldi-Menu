@@ -940,16 +940,16 @@
     "original_bytes": 1341922,
     "variants": [
       {
-        "file": "images/optimized/garibaldi-logo-transparente-600.webp",
-        "bytes": 81684,
-        "width": 600,
-        "height": 300
+        "file": "images/optimized/garibaldi-logo-transparente-320.webp",
+        "bytes": 25268,
+        "width": 320,
+        "height": 160
       },
       {
-        "file": "images/optimized/garibaldi-logo-transparente-1000.webp",
-        "bytes": 170078,
-        "width": 1000,
-        "height": 500
+        "file": "images/optimized/garibaldi-logo-transparente-600.webp",
+        "bytes": 60466,
+        "width": 600,
+        "height": 300
       }
     ]
   },
@@ -995,13 +995,13 @@
     "variants": [
       {
         "file": "images/optimized/garibaldi-mapa-480.webp",
-        "bytes": 248892,
+        "bytes": 35662,
         "width": 480,
         "height": 498
       },
       {
         "file": "images/optimized/garibaldi-mapa-800.webp",
-        "bytes": 604306,
+        "bytes": 80658,
         "width": 800,
         "height": 830
       }
